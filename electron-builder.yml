@@ -1,0 +1,32 @@
+# electron-builder configuration
+# Change "owner" and "repo" below to your GitHub user and the repository that will hold the releases.
+
+appId: com.bonzinho.bank # must match app.setAppUserModelId() in main.js
+productName: Bonzinho Bank
+
+directories:
+  output: dist
+
+# only what the app really needs goes into the installer
+# (production dependencies from node_modules are included automatically)
+files:
+  - main.js
+  - preload.js
+  - firebase-config.js
+  - src/**/*
+
+win:
+  target: nsis
+  # optional: put an icon at build/icon.ico (256x256) to replace the default Electron icon
+
+nsis:
+  oneClick: true # installs with one double-click, no wizard
+  perMachine: false # per-user install, so it does not ask for administrator rights
+  deleteAppDataOnUninstall: false # uninstalling never wipes settings.json
+  artifactName: BonzinhoBank-Setup-${version}.${ext}
+
+publish:
+  provider: github
+  owner: DxKaahx
+  repo: VikaBank
+  releaseType: release # "draft" (the default) would hide the update from the app

@@ -1,0 +1,35 @@
+name: Release
+
+# runs when a tag like v0.1.0 is pushed
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # needed to create the GitHub Release
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # firebase-config.js is not committed (see .gitignore); it is rebuilt from a repository secret
+      - name: Write firebase-config.js
+        shell: bash
+        env:
+          FIREBASE_CONFIG_JS: ${{ secrets.FIREBASE_CONFIG_JS }}
+        run: printf '%s' "$FIREBASE_CONFIG_JS" > firebase-config.js
+
+      - name: Build and publish
+        run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Bonzinho Bank</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="titlebar">
+        <div class="titlebar-title"><i data-lucide="heart" class="ico"></i><span>Bonzinho Bank</span></div>
+        <div class="titlebar-actions">
+            <button id="win-min" title="Minimizar"><i data-lucide="minus" class="ico"></i></button>
+            <button id="win-close" class="close" title="Fechar"><i data-lucide="x" class="ico"></i></button>
+        </div>
+    </div>
+
+    <header class="top" id="top">
+        <div class="top-row">
+            <div class="hello">
+                <div class="avatar" id="avatar">B</div>
+                <span id="greeting">Bonzinho Bank</span>
+            </div>
+            <div class="top-actions">
+                <button class="round" id="room-btn" title="Nosso espaço"><i data-lucide="users"
+                        class="ico"></i></button>
+                <button class="round" id="bell" title="Pendências">
+                    <i data-lucide="bell" class="ico"></i><span class="badge" id="badge"></span>
+                </button>
+            </div>
+        </div>
+        <div class="tabs" id="tabs"></div>
+    </header>
+
+    <main id="screen"></main>
+
+    <nav class="bottom">
+        <button data-tab="account" class="active"><i data-lucide="landmark" class="ico"></i><span>Conta</span></button>
+        <button data-tab="missions"><i data-lucide="target" class="ico"></i><span>Missões</span></button>
+        <button class="fab" id="fab">
+            <span class="fab-circle"><i data-lucide="heart" class="ico"></i></span><span>Dar pontos</span>
+        </button>
+        <button data-tab="kisses"><span data-lips></span><span>Beijos</span></button>
+        <button data-tab="store"><i data-lucide="shopping-bag" class="ico"></i><span>Loja</span></button>
+    </nav>
+
+    <div id="update-banner" class="update-banner hidden"></div>
+
+    <script src="../node_modules/lucide/dist/umd/lucide.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
